@@ -8,12 +8,12 @@ function Navbar() {
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
-    navigate("/login");
+    navigate("/");
   };
 
   return (
     <header className="navbar">
-      <Link className="brand" to={user ? "/dashboard" : "/login"}>
+      <Link className="brand" to={user ? "/dashboard" : "/"}>
         Personal Notes Folder
       </Link>
 
@@ -28,6 +28,7 @@ function Navbar() {
           </>
         ) : (
           <>
+            <Link to="/">Home</Link>
             <Link to="/login">Login</Link>
             <Link to="/signup">Signup</Link>
           </>

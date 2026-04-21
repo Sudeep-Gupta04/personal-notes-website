@@ -1,8 +1,10 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 import { supabase } from "../lib/supabaseClient";
 
 function LoginPage() {
+  const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const [formData, setFormData] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
@@ -32,10 +34,15 @@ function LoginPage() {
     navigate("/dashboard");
   };
 
+  if (!authLoading && user) {
+    return <Navigate to="/dashboard" replace />;
+  }
+
   return (
     <section className="auth-wrapper">
       <form className="panel auth-panel" onSubmit={handleSubmit}>
         <h1>Login</h1>
+        <p className="helper-text">Sign in to open your private notes dashboard.</p>
         <input
           name="email"
           type="email"
